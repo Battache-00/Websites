@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brushed. — The Stainless Steel Kitchen Guide</title>
+  <meta name="description" content="Find the right stainless steel pans, pots and tools for your kitchen. Honest buying guides, care tips and gift ideas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#finder">Skip to the finder</a>
+
+  <!-- ============ ANNOUNCEMENT BAR ============ -->
+  <div class="announce" id="announce">
+    <p><strong>Holidays</strong> Steel gifts that last a lifetime, for every budget. <a href="#gifts">See the gift guides →</a></p>
+    <button class="announce__close" aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo">BRUSHED<span>.</span></a>
+
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a href="#finder">Finder</a></li>
+
+          <li class="has-menu">
+            <button class="nav__trigger" aria-expanded="false">Guides <span class="chev">▾</span></button>
+            <div class="mega">
+              <div class="mega__col">
+                <h4>Buying guides</h4>
+                <a href="#">Best stainless frying pans</a>
+                <a href="#">Best cookware sets</a>
+                <a href="#">Best stockpots</a>
+                <a href="#">Best sauté pans</a>
+                <a href="#">Best saucepans</a>
+                <a href="#">Best stainless woks</a>
+              </div>
+              <div class="mega__col">
+                <h4>Tools & utensils</h4>
+                <a href="#">Mixing bowls</a>
+                <a href="#">Spatulas & turners</a>
+                <a href="#">Whisks</a>
+                <a href="#">Measuring cups</a>
+                <a href="#">Colanders</a>
+                <a href="#">Kitchen tongs</a>
+              </div>
+              <div class="mega__col">
+                <h4>Learn</h4>
+                <a href="#">18/10 vs 18/0 explained</a>
+                <a href="#">Tri-ply vs 5-ply</a>
+                <a href="#">Is stainless steel safe?</a>
+                <a href="#">Induction compatibility</a>
+                <a href="#">Stainless vs cast iron</a>
+                <a href="#">Stainless vs non-stick</a>
+              </div>
+              <div class="mega__col">
+                <h4>Care</h4>
+                <a href="#">How to stop food sticking</a>
+                <a href="#">Removing rainbow stains</a>
+                <a href="#">Cleaning burnt pans</a>
+                <a href="#">Seasoning stainless steel</a>
+                <a href="#">Dishwasher: yes or no?</a>
+                <a href="#">Polishing to a mirror finish</a>
+              </div>
+              <a href="#guides" class="mega__all">All 64 steel guides →</a>
+            </div>
+          </li>
+
+          <li class="has-menu">
+            <button class="nav__trigger" aria-expanded="false">Shop by type <span class="chev">▾</span></button>
+            <div class="mega mega--cats">
+              <div class="mega__col">
+                <h4>Cookware</h4>
+                <a href="#">Frying pans</a>
+                <a href="#">Saucepans</a>
+                <a href="#">Stockpots</a>
+                <a href="#">Sauté pans</a>
+                <a href="#">Woks</a>
+                <a href="#categories" class="mega__more">All cookware →</a>
+              </div>
+              <div class="mega__col">
+                <h4>Prep & tools</h4>
+                <a href="#">Mixing bowls</a>
+                <a href="#">Utensil sets</a>
+                <a href="#">Graters</a>
+                <a href="#">Colanders</a>
+                <a href="#">Bakeware</a>
+                <a href="#categories" class="mega__more">All tools →</a>
+              </div>
+              <div class="mega__promo">
+                <p class="eyebrow">The Steel Finder</p>
+                <p>Not sure what you need? Tell us how you cook.</p>
+                <a href="#finder" class="btn btn--small">Try the finder</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="has-menu">
+            <button class="nav__trigger" aria-expanded="false">Gifts <span class="chev">▾</span></button>
+            <div class="dropdown">
+              <a href="#">Holiday steel gift guide</a>
+              <a href="#">Gifts for home cooks</a>
+              <a href="#">Gifts for new homeowners</a>
+              <a href="#">Wedding registry picks</a>
+              <a href="#">Gifts under $50</a>
+              <a href="#">Heirloom gifts</a>
+            </div>
+          </li>
+        </ul>
+
+        <ul class="nav__list nav__list--right">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#club" class="btn btn--small btn--dark">Join the Club</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO / FINDER ============ -->
+    <section class="hero" id="finder">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">The stainless steel kitchen guide</p>
+          <h1>Find the right <em>steel</em> for your kitchen.</h1>
+          <p class="lead">Tell us how you cook. We'll point you to the pans, pots and tools that will outlive your stove.</p>
+
+          <form class="finder" id="finderForm">
+            <label class="finder__label" for="cookStyle">What do you cook most?</label>
+            <select id="cookStyle" class="finder__input">
+              <option value="sear">Steaks, chicken & a good sear</option>
+              <option value="sauce">Sauces, risottos & reductions</option>
+              <option value="batch">Soups, stocks & batch cooking</option>
+              <option value="stirfry">Stir-fries & high-heat cooking</option>
+              <option value="bake">Baking & pastry</option>
+              <option value="all">A bit of everything</option>
+            </select>
+
+            <fieldset class="finder__toggle">
+              <legend class="finder__label">What are you looking for?</legend>
+              <label class="toggle">
+                <input type="radio" name="mode" value="cook" checked>
+                <span><strong>Cookware</strong><small>Pans & pots</small></span>
+              </label>
+              <label class="toggle">
+                <input type="radio" name="mode" value="tools">
+                <span><strong>Tools</strong><small>Utensils & prep</small></span>
+              </label>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primary btn--block">Find my steel</button>
+          </form>
+
+          <div class="finder__result" id="finderResult" hidden></div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="pan" id="pan" aria-hidden="true">
+            <div class="pan__body"><div class="pan__shine"></div></div>
+            <div class="pan__handle"></div>
+          </div>
+          <p class="hint">Move across the pan to make it shine</p>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Popular topics">
+        <div class="marquee__track">
+          <a href="#">18/10 steel</a><a href="#">Tri-ply</a><a href="#">5-ply</a><a href="#">Frying pans</a>
+          <a href="#">Saucier</a><a href="#">Stockpots</a><a href="#">Induction-ready</a><a href="#">Mixing bowls</a>
+          <a href="#">Woks</a><a href="#">Bar Keepers tips</a><a href="#">Sauté pans</a><a href="#">Dutch ovens</a>
+          <!-- duplicate for seamless loop -->
+          <a href="#" aria-hidden="true" tabindex="-1">18/10 steel</a><a href="#" aria-hidden="true" tabindex="-1">Tri-ply</a><a href="#" aria-hidden="true" tabindex="-1">5-ply</a><a href="#" aria-hidden="true" tabindex="-1">Frying pans</a>
+          <a href="#" aria-hidden="true" tabindex="-1">Saucier</a><a href="#" aria-hidden="true" tabindex="-1">Stockpots</a><a href="#" aria-hidden="true" tabindex="-1">Induction-ready</a><a href="#" aria-hidden="true" tabindex="-1">Mixing bowls</a>
+          <a href="#" aria-hidden="true" tabindex="-1">Woks</a><a href="#" aria-hidden="true" tabindex="-1">Bar Keepers tips</a><a href="#" aria-hidden="true" tabindex="-1">Sauté pans</a><a href="#" aria-hidden="true" tabindex="-1">Dutch ovens</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GIFT GUIDES ============ -->
+    <section class="section" id="gifts">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Holiday <em>gift</em> guides</h2>
+            <p class="sub">Presents that won't chip, peel or end up in a drawer.</p>
+          </div>
+          <a href="#" class="link-arrow">Start with the main guide →</a>
+        </div>
+
+        <div class="grid grid--3">
+          <a href="#" class="card card--gift"><span class="card__tag">Main guide</span><h3>The Holiday Steel Gift Guide</h3><p>Our 30 favourite stainless pieces, from stocking stuffers to heirlooms.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">For cooks</span><h3>Gifts for home cooks</h3><p>The pans and tools serious cooks actually reach for.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">New home</span><h3>Gifts for new homeowners</h3><p>Starter sets and essentials to stock a first kitchen.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">Registry</span><h3>Wedding registry picks</h3><p>Cookware sets built to last as long as the marriage.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">Under $50</span><h3>Gifts under $50</h3><p>Small-but-mighty steel: whisks, tongs, bowls and more.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">Heirloom</span><h3>Heirloom gifts</h3><p>Fully-clad pieces you'll pass down to the next generation.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">Bakers</span><h3>Gifts for bakers</h3><p>Steel sheet pans, bowls and bench scrapers.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">Small kitchens</span><h3>Gifts for small kitchens</h3><p>Nesting, stackable and multi-use pieces.</p></a>
+          <a href="#" class="card card--gift"><span class="card__tag">Stocking stuffers</span><h3>Stocking stuffers</h3><p>Pocket-sized steel tools under $25.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDES CAROUSEL ============ -->
+    <section class="section section--tint" id="guides">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Learn everything about <em>stainless steel</em></h2>
+            <p class="sub">Buying guides, how-tos and care tips, tested in a real kitchen.</p>
+          </div>
+          <div class="carousel__nav">
+            <button class="round-btn" data-dir="-1" aria-label="Previous guides">←</button>
+            <button class="round-btn" data-dir="1" aria-label="Next guides">→</button>
+          </div>
+        </div>
+
+        <div class="carousel" id="carousel">
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Buying guide</span><span class="guide__num">01</span></div><h3>The best stainless steel frying pans (2026)</h3><span class="guide__time">12 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">How-to</span><span class="guide__num">02</span></div><h3>How to cook in stainless steel without sticking</h3><span class="guide__time">7 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Learn</span><span class="guide__num">03</span></div><h3>18/10 vs 18/8 vs 18/0: what the numbers mean</h3><span class="guide__time">6 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Learn</span><span class="guide__num">04</span></div><h3>Tri-ply, 5-ply or disc-bottom? Construction explained</h3><span class="guide__time">9 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Care</span><span class="guide__num">05</span></div><h3>How to clean a burnt stainless steel pan</h3><span class="guide__time">5 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Buying guide</span><span class="guide__num">06</span></div><h3>The best stainless steel cookware sets (2026)</h3><span class="guide__time">14 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Recipe</span><span class="guide__num">07</span></div><h3>The perfect pan sauce in 10 minutes</h3><span class="guide__time">4 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Care</span><span class="guide__num">08</span></div><h3>Why your pan has rainbow stains (and how to fix it)</h3><span class="guide__time">4 min read</span></a>
+          <a href="#" class="guide"><div class="guide__top"><span class="eyebrow">Comparison</span><span class="guide__num">09</span></div><h3>Stainless steel vs cast iron vs non-stick</h3><span class="guide__time">10 min read</span></a>
+        </div>
+
+        <a href="#" class="link-arrow link-arrow--end">View all steel guides →</a>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Find steel by <em>category</em></h2>
+            <p class="sub">Our top picks for every pan, pot and tool.</p>
+          </div>
+          <a href="#" class="link-arrow">View all categories →</a>
+        </div>
+
+        <div class="grid grid--4">
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><ellipse cx="20" cy="26" rx="16" ry="9"/><path d="M36 25h10"/></svg><h3>Frying pans</h3><p>The 6 best stainless skillets (2026)</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M8 18h28v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M36 22h10"/></svg><h3>Saucepans</h3><p>The 5 best saucepans for every stove</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M8 14h32v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M4 18h4M40 18h4M18 10h12"/></svg><h3>Stockpots</h3><p>The 5 best stockpots for soups & stocks</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M4 22h32v10a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M36 26h10M2 26h2"/></svg><h3>Sauté pans</h3><p>The 5 best sauté pans with lids</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M4 20c0 10 8 16 18 16s18-6 18-16z"/><path d="M40 22l6-4"/></svg><h3>Woks</h3><p>The 4 best stainless steel woks</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M4 20h40c0 12-9 20-20 20S4 32 4 20z"/></svg><h3>Mixing bowls</h3><p>The 5 best nesting bowl sets</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M24 4v20M20 4v12M28 4v12M20 16a4 4 0 0 0 8 0M24 24v20"/></svg><h3>Utensils</h3><p>The best spatulas, tongs & ladles</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M24 30v14M24 30c-7 0-10-10-10-18S18 4 24 4s10 0 10 8-3 18-10 18z"/></svg><h3>Whisks</h3><p>The 4 best balloon & French whisks</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><path d="M6 16h36l-4 24H10z"/><path d="M16 24v8M24 24v8M32 24v8"/></svg><h3>Colanders</h3><p>The best colanders & strainers</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="22" rx="2"/><path d="M4 20h40"/></svg><h3>Bakeware</h3><p>The best steel sheet pans & trays</p></a>
+          <a href="#" class="cat"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="32" rx="3"/><path d="M16 4h16v6H16z"/></svg><h3>Storage</h3><p>The best steel canisters & containers</p></a>
+          <a href="#finder" class="cat cat--cta"><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12"/><path d="M29 29l13 13"/></svg><h3>Not sure?</h3><p>Use the Steel Finder →</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section section--dark" id="how">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <div>
+            <h2>Your perfect pan, found in <em>seconds</em></h2>
+            <p class="sub">No sponsored rankings. Just steel we've cooked with.</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="steps__num">01</span><h3>Tell us how you cook</h3><p>Searing, simmering, baking: pick what fills your weeknights.</p></li>
+          <li><span class="steps__num">02</span><h3>Choose cookware or tools</h3><p>Pans & pots for the stove, or utensils & prep gear for the counter.</p></li>
+          <li><span class="steps__num">03</span><h3>Get tested picks</h3><p>Our recommendations, with construction, weight and stove details.</p></li>
+          <li><span class="steps__num">04</span><h3>Cook for decades</h3><p>Follow our care guides and your steel will outlast you.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head section__head--center">
+          <div><h2>Common questions about <em>stainless steel</em></h2></div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Why does food stick to my stainless steel pan?</summary>
+            <p>Usually the pan isn't hot enough, or the food goes in too early. Preheat the dry pan over medium heat, add oil, wait until it shimmers, then add your food and don't move it until it releases. <a href="#">Read the full guide →</a></p>
+          </details>
+          <details>
+            <summary>What does 18/10 mean?</summary>
+            <p>It's the share of chromium (18%) and nickel (10%) in the steel. Chromium resists rust. Nickel adds shine and corrosion resistance. 18/0 has no nickel, so it is magnetic and cheaper, but a little less corrosion-resistant.</p>
+          </details>
+          <details>
+            <summary>Tri-ply or 5-ply: which should I buy?</summary>
+            <p>Tri-ply (steel, aluminium, steel) heats quickly and evenly and suits most home cooks. 5-ply adds layers for more even heat and better heat retention, but it is heavier and costs more.</p>
+          </details>
+          <details>
+            <summary>Does stainless steel work on induction?</summary>
+            <p>Most clad stainless cookware does, as long as the outer layer is magnetic. Hold a fridge magnet to the base: if it sticks firmly, the pan works on induction.</p>
+          </details>
+          <details>
+            <summary>Can I put stainless steel in the dishwasher?</summary>
+            <p>Most of it, yes. Hand-washing keeps the finish brighter, though, and a little Bar Keepers Friend-style cleanser removes stains and heat tint in seconds.</p>
+          </details>
+          <details>
+            <summary>Is stainless steel safe to cook with?</summary>
+            <p>Yes. It's non-reactive for most foods, has no coating to wear off, and is the standard in professional kitchens. Only long simmers of very acidic foods in a new pan may release trace amounts of nickel.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLUB / NEWSLETTER ============ -->
+    <section class="section section--tint" id="club">
+      <div class="container club">
+        <div class="club__text">
+          <h2>Join the <em>Steel Club</em></h2>
+          <p class="sub">One email a month. No spam, just steel.</p>
+          <ul class="checks">
+            <li>New buying guides before anyone else</li>
+            <li>Deal alerts on the pans we recommend</li>
+            <li>Seasonal care and cleaning reminders</li>
+            <li>A free printable stainless care cheat sheet</li>
+          </ul>
+        </div>
+        <form class="club__form" id="clubForm">
+          <label for="email" class="finder__label">Your email</label>
+          <input type="email" id="email" class="finder__input" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn--primary btn--block">Join for free</button>
+          <p class="small">Unsubscribe anytime.</p>
+          <p class="club__ok" id="clubOk" hidden>Welcome to the club! Check your inbox.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="logo logo--light">BRUSHED<span>.</span></a>
+        <p>The independent guide to stainless steel kitchenware.</p>
+        <div class="footer__ctas">
+          <a href="#finder" class="btn btn--small btn--light">Find your steel</a>
+          <a href="#guides" class="btn btn--small btn--ghost">Browse the guides</a>
+        </div>
+      </div>
+      <div>
+        <h4>Popular guides</h4>
+        <a href="#">Best frying pans</a><a href="#">Best cookware sets</a><a href="#">Best stockpots</a>
+        <a href="#">Best mixing bowls</a><a href="#">Best woks</a><a href="#">Best utensil sets</a>
+      </div>
+      <div>
+        <h4>Cook with steel</h4>
+        <a href="#">Stop food sticking</a><a href="#">The water-drop test</a><a href="#">Perfect pan sauce</a>
+        <a href="#">Searing a steak</a><a href="#">Cooking eggs</a><a href="#">Deglazing 101</a>
+      </div>
+      <div>
+        <h4>Care</h4>
+        <a href="#">Cleaning burnt pans</a><a href="#">Rainbow stains</a><a href="#">White spots</a>
+        <a href="#">Polishing</a><a href="#">Removing rust spots</a><a href="#">Storage tips</a>
+      </div>
+      <div>
+        <h4>Brushed.</h4>
+        <a href="#">About</a><a href="#">Contact</a><a href="#">How we test</a>
+        <a href="#how">How the finder works</a><a href="#">Privacy</a><a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Brushed. All rights reserved.</p>
+      <p class="small">We may earn a commission when you buy through links on our site. It never affects our picks.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
