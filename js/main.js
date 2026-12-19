@@ -7,13 +7,13 @@
   // ----- Mobile menu -----
   const burger = document.querySelector('.burger');
   const nav = document.querySelector('.nav');
-  burger.addEventListener('click', () => {
+  burger?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     burger.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
     document.body.style.overflow = open ? 'hidden' : '';
   });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     nav.classList.remove('open');
     burger.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
@@ -60,7 +60,7 @@
   //   - search words  -> opens an Amazon search for that item (works right away), or
   //   - a full URL     -> paste a specific product page, e.g. 'https://www.amazon.com/dp/B0XXXXXXXX'
   const PRODUCTS = {
-    skillet12:      '12 inch tri-ply stainless steel frying pan',
+    skillet12:      'https://www.amazon.com/dp/B00FUF5K8W', // All-Clad D3 stainless steel
     tongs:          '12 inch stainless steel locking kitchen tongs',
     splatterScreen: 'stainless steel splatter screen',
     saucier3:       '3 quart stainless steel saucier',
@@ -88,6 +88,20 @@
     balloonWhisk:   'stainless steel balloon whisk',
     utensilSet:     'stainless steel kitchen utensil set',
     boxGrater:      'stainless steel box grater',
+
+    // Brands & products named in the guides
+    allCladD3:          'https://www.amazon.com/dp/B00FUF5K8W', // All-Clad D3 stainless steel
+    tramontinaFryPan:   'Tramontina Tri-Ply Clad stainless steel fry pan 12 inch',
+    cuisinartFryPan:    'Cuisinart MultiClad Pro stainless steel skillet 12 inch',
+    madeInFryPan:       'Made In stainless clad frying pan 12 inch',
+    demeyereFryPan:     'Demeyere Industry 5 stainless steel frying pan',
+    allCladD3Set:       'All-Clad D3 stainless steel cookware set 10 piece',
+    tramontinaSet:      'Tramontina Tri-Ply Clad stainless steel cookware set',
+    cuisinartSet:       'Cuisinart MultiClad Pro stainless steel cookware set 12 piece',
+    madeInSet:          'Made In stainless clad cookware set',
+    demeyereSet:        'Demeyere Industry 5 stainless steel cookware set',
+    barKeepers:         'Bar Keepers Friend cleanser powder',
+    nonScratchSponge:   'non-scratch scrub sponge',
   };
 
   const productUrl = value =>
@@ -128,7 +142,7 @@
 
   const form = document.getElementById('finderForm');
   const result = document.getElementById('finderResult');
-  form.addEventListener('submit', e => {
+  form?.addEventListener('submit', e => {
     e.preventDefault();
     const style = document.getElementById('cookStyle').value;
     const mode = form.querySelector('input[name="mode"]:checked').value;
@@ -141,7 +155,7 @@
           <span><strong>${n}</strong>: ${w}</span>
           <a class="amazon-btn" data-amazon="${key}">View on Amazon</a>
         </li>`).join('')}</ul>
-      <a href="#guides">Read the full buying guide →</a>`;
+      <a href="guides/">Browse all our steel guides →</a>`;
     wireAmazonLinks(result);
     result.hidden = false;
     // re-trigger animation
@@ -150,7 +164,7 @@
 
   // ----- Guides carousel -----
   const carousel = document.getElementById('carousel');
-  document.querySelectorAll('.carousel__nav .round-btn').forEach(btn => {
+  if (carousel) document.querySelectorAll('.carousel__nav .round-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const card = carousel.querySelector('.guide');
       const step = card.getBoundingClientRect().width + 20;
@@ -160,7 +174,7 @@
 
   // ----- Newsletter -----
   const club = document.getElementById('clubForm');
-  club.addEventListener('submit', e => {
+  club?.addEventListener('submit', e => {
     e.preventDefault();
     document.getElementById('clubOk').hidden = false;
     club.querySelector('button').disabled = true;
