@@ -53,23 +53,76 @@
     });
   }
 
+  // ----- Amazon product links (plain links, no affiliate tag) -----
+  const AMAZON_DOMAIN = 'www.amazon.com'; // e.g. 'www.amazon.fr' for France
+
+  // One entry per product. Each value is either:
+  //   - search words  -> opens an Amazon search for that item (works right away), or
+  //   - a full URL     -> paste a specific product page, e.g. 'https://www.amazon.com/dp/B0XXXXXXXX'
+  const PRODUCTS = {
+    skillet12:      '12 inch tri-ply stainless steel frying pan',
+    tongs:          '12 inch stainless steel locking kitchen tongs',
+    splatterScreen: 'stainless steel splatter screen',
+    saucier3:       '3 quart stainless steel saucier',
+    saucepan2:      '2 quart tri-ply stainless steel saucepan',
+    frenchWhisk:    'stainless steel french whisk',
+    stockpot8:      '8 quart tri-ply stainless steel stockpot',
+    ladle:          'stainless steel soup ladle',
+    sieve:          'stainless steel fine mesh strainer',
+    wok14:          '14 inch flat bottom stainless steel wok',
+    wokSpatula:     'stainless steel wok spatula',
+    spider:         'stainless steel spider strainer',
+    sheetPan:       'stainless steel half sheet pan',
+    mixingBowls:    'stainless steel nesting mixing bowls set',
+    benchScraper:   'stainless steel bench scraper',
+    skillet10:      '10 inch tri-ply stainless steel frying pan',
+    sautePan3:      '3 quart stainless steel saute pan with lid',
+    starterSet:     'tri-ply stainless steel cookware set 5 piece',
+    fishSpatula:    'stainless steel fish spatula',
+    thermometer:    'stainless steel probe meat thermometer',
+    flatSpoon:      'stainless steel flat edge cooking spoon',
+    containers:     'stainless steel food storage containers with lids',
+    colander:       'stainless steel colander',
+    wokLadle:       'stainless steel wok ladle',
+    measuring:      'stainless steel measuring cups and spoons set',
+    balloonWhisk:   'stainless steel balloon whisk',
+    utensilSet:     'stainless steel kitchen utensil set',
+    boxGrater:      'stainless steel box grater',
+  };
+
+  const productUrl = value =>
+    /^https?:\/\//.test(value)
+      ? value
+      : `https://${AMAZON_DOMAIN}/s?k=${encodeURIComponent(value)}`;
+
+  // Any link in the HTML written as <a data-amazon="productKey"> gets its URL filled in.
+  const wireAmazonLinks = root => {
+    root.querySelectorAll('a[data-amazon]').forEach(a => {
+      a.href = productUrl(PRODUCTS[a.dataset.amazon] || a.dataset.amazon);
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  };
+  wireAmazonLinks(document);
+
   // ----- Steel Finder -----
+  // Each item: [product name, why we like it, product key in PRODUCTS]
   const picks = {
     cook: {
-      sear:    { title: 'A 12" tri-ply frying pan', items: [['12" tri-ply skillet', 'big enough to sear without crowding'], ['Stainless tongs', 'grip without scratching'], ['Splatter screen', 'keeps your stovetop clean']] },
-      sauce:   { title: 'A 3-quart saucier', items: [['3 qt saucier', 'rounded walls, no corners for sauce to burn'], ['2 qt saucepan', 'for grains and small batches'], ['French whisk', 'reaches every curve']] },
-      batch:   { title: 'An 8-quart stockpot', items: [['8 qt clad stockpot', 'thick base prevents scorching'], ['Large ladle', 'portion soups cleanly'], ['Fine-mesh strainer', 'for clear stocks']] },
-      stirfry: { title: 'A 14" stainless wok', items: [['14" flat-bottom wok', 'works on gas, electric and induction'], ['Wok spatula', 'curved edge follows the pan'], ['Spider strainer', 'lift and drain in one move']] },
-      bake:    { title: 'A heavy-gauge steel sheet pan', items: [['Half-sheet pan', "won't warp at high heat"], ['Nesting mixing bowls', 'from whipping cream to bread dough'], ['Bench scraper', 'portions dough and cleans up']] },
-      all:     { title: 'A 5-piece tri-ply starter set', items: [['10" frying pan', 'your everyday workhorse'], ['3 qt sauté pan with lid', 'braise, fry, simmer'], ['2 qt saucepan + 8 qt stockpot', 'the essentials, covered']] },
+      sear:    { title: 'A 12" tri-ply frying pan', items: [['12" tri-ply skillet', 'big enough to sear without crowding', 'skillet12'], ['Stainless tongs', 'grip without scratching', 'tongs'], ['Splatter screen', 'keeps your stovetop clean', 'splatterScreen']] },
+      sauce:   { title: 'A 3-quart saucier', items: [['3 qt saucier', 'rounded walls, no corners for sauce to burn', 'saucier3'], ['2 qt saucepan', 'for grains and small batches', 'saucepan2'], ['French whisk', 'reaches every curve', 'frenchWhisk']] },
+      batch:   { title: 'An 8-quart stockpot', items: [['8 qt clad stockpot', 'thick base prevents scorching', 'stockpot8'], ['Large ladle', 'portion soups cleanly', 'ladle'], ['Fine-mesh strainer', 'for clear stocks', 'sieve']] },
+      stirfry: { title: 'A 14" stainless wok', items: [['14" flat-bottom wok', 'works on gas, electric and induction', 'wok14'], ['Wok spatula', 'curved edge follows the pan', 'wokSpatula'], ['Spider strainer', 'lift and drain in one move', 'spider']] },
+      bake:    { title: 'A heavy-gauge steel sheet pan', items: [['Half-sheet pan', "won't warp at high heat", 'sheetPan'], ['Nesting mixing bowls', 'from whipping cream to bread dough', 'mixingBowls'], ['Bench scraper', 'portions dough and cleans up', 'benchScraper']] },
+      all:     { title: 'A 5-piece tri-ply starter set', items: [['5-piece tri-ply set', 'frying pan, sauté pan, saucepan & stockpot', 'starterSet'], ['10" frying pan', 'your everyday workhorse', 'skillet10'], ['3 qt sauté pan with lid', 'braise, fry, simmer', 'sautePan3']] },
     },
     tools: {
-      sear:    { title: 'A pro turner & tongs set', items: [['Fish spatula', 'thin, flexible, slides under anything'], ['12" locking tongs', 'flip steaks with confidence'], ['Probe thermometer', 'perfect doneness every time']] },
-      sauce:   { title: 'A sauce-maker\'s toolkit', items: [['French whisk', 'narrow and nimble'], ['Flat-edge spoon', 'scrapes the fond'], ['Fine-mesh sieve', 'for silky finishes']] },
-      batch:   { title: 'A batch-cooking kit', items: [['Large ladle', 'one-scoop portions'], ['Steel storage containers', 'fridge to freezer'], ['Colander', 'drain big batches fast']] },
-      stirfry: { title: 'A wok tool trio', items: [['Wok spatula', 'curved for constant tossing'], ['Wok ladle', 'add sauces on the fly'], ['Spider strainer', 'perfect for blanching']] },
-      bake:    { title: 'A baker\'s bundle', items: [['Nesting mixing bowls', 'set of 5, lightweight'], ['Measuring cups & spoons', 'engraved, never fade'], ['Balloon whisk', 'for meringues and creams']] },
-      all:     { title: 'An everyday utensil set', items: [['Spatula, ladle & spoon set', 'one-piece, no seams to trap food'], ['Mixing bowls', 'nested to save space'], ['Box grater', 'cheese to zest']] },
+      sear:    { title: 'A pro turner & tongs set', items: [['Fish spatula', 'thin, flexible, slides under anything', 'fishSpatula'], ['12" locking tongs', 'flip steaks with confidence', 'tongs'], ['Probe thermometer', 'perfect doneness every time', 'thermometer']] },
+      sauce:   { title: 'A sauce-maker\'s toolkit', items: [['French whisk', 'narrow and nimble', 'frenchWhisk'], ['Flat-edge spoon', 'scrapes the fond', 'flatSpoon'], ['Fine-mesh sieve', 'for silky finishes', 'sieve']] },
+      batch:   { title: 'A batch-cooking kit', items: [['Large ladle', 'one-scoop portions', 'ladle'], ['Steel storage containers', 'fridge to freezer', 'containers'], ['Colander', 'drain big batches fast', 'colander']] },
+      stirfry: { title: 'A wok tool trio', items: [['Wok spatula', 'curved for constant tossing', 'wokSpatula'], ['Wok ladle', 'add sauces on the fly', 'wokLadle'], ['Spider strainer', 'perfect for blanching', 'spider']] },
+      bake:    { title: 'A baker\'s bundle', items: [['Nesting mixing bowls', 'set of 5, lightweight', 'mixingBowls'], ['Measuring cups & spoons', 'engraved, never fade', 'measuring'], ['Balloon whisk', 'for meringues and creams', 'balloonWhisk']] },
+      all:     { title: 'An everyday utensil set', items: [['Spatula, ladle & spoon set', 'one-piece, no seams to trap food', 'utensilSet'], ['Mixing bowls', 'nested to save space', 'mixingBowls'], ['Box grater', 'cheese to zest', 'boxGrater']] },
     },
   };
 
@@ -83,8 +136,13 @@
     result.innerHTML = `
       <p class="eyebrow">Your match</p>
       <h3>Start with ${pick.title}</h3>
-      <ul>${pick.items.map(([n, w]) => `<li><strong>${n}</strong>: ${w}</li>`).join('')}</ul>
+      <ul class="picks">${pick.items.map(([n, w, key]) => `
+        <li>
+          <span><strong>${n}</strong>: ${w}</span>
+          <a class="amazon-btn" data-amazon="${key}">View on Amazon</a>
+        </li>`).join('')}</ul>
       <a href="#guides">Read the full buying guide →</a>`;
+    wireAmazonLinks(result);
     result.hidden = false;
     // re-trigger animation
     result.style.animation = 'none'; void result.offsetWidth; result.style.animation = '';

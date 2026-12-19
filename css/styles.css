@@ -200,6 +200,19 @@ select.finder__input {
 .finder__result li { margin: 4px 0; }
 .finder__result li strong { color: #fff; }
 .finder__result a { color: #f0b48c; font-weight: 600; }
+.finder__result ul.picks { list-style: none; padding: 0; display: grid; gap: 10px; }
+.picks li {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.06); margin: 0;
+}
+.finder__result a.amazon-btn {
+  flex-shrink: 0; font-size: 13px; padding: 8px 12px; border-radius: 999px;
+  background: #f0b48c; color: var(--graphite); white-space: nowrap;
+}
+.finder__result a.amazon-btn:hover { background: #fff; }
+@media (max-width: 640px) {
+  .picks li { flex-direction: column; align-items: flex-start; }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Brushed steel pan */
