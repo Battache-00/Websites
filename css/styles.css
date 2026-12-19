@@ -529,3 +529,35 @@ select.finder__input {
   .guide-grid { grid-template-columns: 1fr; }
   .prose { font-size: 16.5px; }
 }
+
+/* ==========================================================
+   Amazon Associates: product images & disclosures
+   ========================================================== */
+[hidden] { display: none !important; }
+
+/* Product photo slots stay invisible until an image is set in data/products.json */
+.pick { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; }
+.pick > :not(.pick__media) { grid-column: 2; }
+.pick__media { grid-column: 1; grid-row: 1 / span 6; width: 150px; }
+.pick__media:empty { display: none; }
+.pick:has(.pick__media:empty) { grid-template-columns: 1fr; }
+.pick:has(.pick__media:empty) > * { grid-column: 1; }
+.pick__media img, .picks__media img {
+  width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff;
+  border-radius: 12px; border: 1px solid var(--line); padding: 8px;
+}
+.picks__media { width: 56px; flex-shrink: 0; }
+.picks__media:empty { display: none; }
+.picks__text { flex: 1; }
+
+.disclosure {
+  font-size: 13.5px; color: var(--ink-soft); background: var(--tint);
+  border-radius: 10px; padding: 10px 14px;
+}
+.finder__disclosure { font-size: 12px; color: var(--steel-3); margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .pick { grid-template-columns: 1fr; }
+  .pick > * { grid-column: 1 !important; }
+  .pick__media { grid-row: auto; width: 120px; margin-bottom: 12px; }
+}

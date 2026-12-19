@@ -1,5 +1,7 @@
 // Brushed. — site interactions
 (() => {
+  const SCRIPT_SRC = document.currentScript.src;
+
   // ----- Announcement bar -----
   const announce = document.getElementById('announce');
   announce?.querySelector('.announce__close').addEventListener('click', () => announce.remove());
@@ -53,71 +55,57 @@
     });
   }
 
-  // ----- Amazon product links (plain links, no affiliate tag) -----
-  const AMAZON_DOMAIN = 'www.amazon.com'; // e.g. 'www.amazon.fr' for France
+  // ----- Amazon product links (Amazon Associates-ready) -----
+  // All product data lives in data/products.json (tracking tag, ASINs, images).
+  const DATA_URL = new URL('../data/products.json', SCRIPT_SRC);
+  let AMAZON = { domain: 'www.amazon.com', tag: '' };
+  let PRODUCTS = {};
 
-  // One entry per product. Each value is either:
-  //   - search words  -> opens an Amazon search for that item (works right away), or
-  //   - a full URL     -> paste a specific product page, e.g. 'https://www.amazon.com/dp/B0XXXXXXXX'
-  const PRODUCTS = {
-    skillet12:      'https://www.amazon.com/dp/B00FUF5K8W', // All-Clad D3 stainless steel
-    tongs:          '12 inch stainless steel locking kitchen tongs',
-    splatterScreen: 'stainless steel splatter screen',
-    saucier3:       '3 quart stainless steel saucier',
-    saucepan2:      '2 quart tri-ply stainless steel saucepan',
-    frenchWhisk:    'stainless steel french whisk',
-    stockpot8:      '8 quart tri-ply stainless steel stockpot',
-    ladle:          'stainless steel soup ladle',
-    sieve:          'stainless steel fine mesh strainer',
-    wok14:          '14 inch flat bottom stainless steel wok',
-    wokSpatula:     'stainless steel wok spatula',
-    spider:         'stainless steel spider strainer',
-    sheetPan:       'stainless steel half sheet pan',
-    mixingBowls:    'stainless steel nesting mixing bowls set',
-    benchScraper:   'stainless steel bench scraper',
-    skillet10:      '10 inch tri-ply stainless steel frying pan',
-    sautePan3:      '3 quart stainless steel saute pan with lid',
-    starterSet:     'tri-ply stainless steel cookware set 5 piece',
-    fishSpatula:    'stainless steel fish spatula',
-    thermometer:    'stainless steel probe meat thermometer',
-    flatSpoon:      'stainless steel flat edge cooking spoon',
-    containers:     'stainless steel food storage containers with lids',
-    colander:       'stainless steel colander',
-    wokLadle:       'stainless steel wok ladle',
-    measuring:      'stainless steel measuring cups and spoons set',
-    balloonWhisk:   'stainless steel balloon whisk',
-    utensilSet:     'stainless steel kitchen utensil set',
-    boxGrater:      'stainless steel box grater',
-
-    // Brands & products named in the guides
-    allCladD3:          'https://www.amazon.com/dp/B00FUF5K8W', // All-Clad D3 stainless steel
-    tramontinaFryPan:   'Tramontina Tri-Ply Clad stainless steel fry pan 12 inch',
-    cuisinartFryPan:    'Cuisinart MultiClad Pro stainless steel skillet 12 inch',
-    madeInFryPan:       'Made In stainless clad frying pan 12 inch',
-    demeyereFryPan:     'Demeyere Industry 5 stainless steel frying pan',
-    allCladD3Set:       'All-Clad D3 stainless steel cookware set 10 piece',
-    tramontinaSet:      'Tramontina Tri-Ply Clad stainless steel cookware set',
-    cuisinartSet:       'Cuisinart MultiClad Pro stainless steel cookware set 12 piece',
-    madeInSet:          'Made In stainless clad cookware set',
-    demeyereSet:        'Demeyere Industry 5 stainless steel cookware set',
-    barKeepers:         'Bar Keepers Friend cleanser powder',
-    nonScratchSponge:   'non-scratch scrub sponge',
+  const ASIN_RE = /^[A-Z0-9]{10}$/;
+  const withTag = url => {
+    if (!AMAZON.tag) return url;
+    const u = new URL(url);
+    u.searchParams.set('tag', AMAZON.tag);
+    return u.toString();
   };
+  const productUrl = key => {
+    const p = PRODUCTS[key];
+    if (p?.asin) return withTag(`https://${AMAZON.domain}/dp/${p.asin}`);
+    if (p?.search) return withTag(`https://${AMAZON.domain}/s?k=${encodeURIComponent(p.search)}`);
+    if (ASIN_RE.test(key)) return withTag(`https://${AMAZON.domain}/dp/${key}`); // raw ASIN in the HTML
+    return withTag(`https://${AMAZON.domain}/s?k=${encodeURIComponent(key)}`);  // raw search words
+  };
+  const imageUrl = path => new URL('../' + path, SCRIPT_SRC).toString();
 
-  const productUrl = value =>
-    /^https?:\/\//.test(value)
-      ? value
-      : `https://${AMAZON_DOMAIN}/s?k=${encodeURIComponent(value)}`;
-
-  // Any link in the HTML written as <a data-amazon="productKey"> gets its URL filled in.
+  // Fills every <a data-amazon="productKey"> and every <div data-product-image="productKey">.
   const wireAmazonLinks = root => {
     root.querySelectorAll('a[data-amazon]').forEach(a => {
-      a.href = productUrl(PRODUCTS[a.dataset.amazon] || a.dataset.amazon);
+      a.href = productUrl(a.dataset.amazon);
       a.target = '_blank';
-      a.rel = 'noopener';
+      a.rel = 'sponsored nofollow noopener'; // required for paid/affiliate links
     });
+    root.querySelectorAll('[data-product-image]').forEach(el => {
+      const p = PRODUCTS[el.dataset.productImage];
+      if (p?.image && !el.querySelector('img')) {
+        const img = new Image();
+        img.src = imageUrl(p.image);
+        img.alt = p.name || '';
+        img.loading = 'lazy';
+        el.appendChild(img);
+      }
+    });
+    // Affiliate disclosures only show once a tracking tag is set.
+    root.querySelectorAll('[data-affiliate-only]').forEach(el => { el.hidden = !AMAZON.tag; });
   };
-  wireAmazonLinks(document);
+
+  fetch(DATA_URL)
+    .then(r => r.json())
+    .then(data => {
+      AMAZON = { ...AMAZON, ...data.amazon };
+      PRODUCTS = data.products || {};
+    })
+    .catch(err => console.warn('Could not load products.json, using Amazon search links.', err))
+    .finally(() => wireAmazonLinks(document));
 
   // ----- Steel Finder -----
   // Each item: [product name, why we like it, product key in PRODUCTS]
@@ -152,10 +140,12 @@
       <h3>Start with ${pick.title}</h3>
       <ul class="picks">${pick.items.map(([n, w, key]) => `
         <li>
-          <span><strong>${n}</strong>: ${w}</span>
+          <span class="picks__media" data-product-image="${key}"></span>
+          <span class="picks__text"><strong>${n}</strong>: ${w}</span>
           <a class="amazon-btn" data-amazon="${key}">View on Amazon</a>
         </li>`).join('')}</ul>
-      <a href="guides/">Browse all our steel guides →</a>`;
+      <a href="guides/">Browse all our steel guides →</a>
+      <p class="finder__disclosure" data-affiliate-only hidden>As an Amazon Associate we earn from qualifying purchases.</p>`;
     wireAmazonLinks(result);
     result.hidden = false;
     // re-trigger animation

@@ -1,0 +1,58 @@
+{
+  "_readme": [
+    "Single source of truth for every Amazon product shown on the site.",
+    "amazon.tag: your Amazon Associates tracking ID (e.g. 'brushed-20'). Leave empty until your account is approved.",
+    "  As soon as it is filled, every link gets the tag and the affiliate disclosures appear automatically.",
+    "Each product needs a 'name' and ONE of:",
+    "  'asin'   : the 10-character code from the product page URL (amazon.com/dp/XXXXXXXXXX) -> links to that exact product",
+    "  'search' : search words -> links to an Amazon search (temporary, until you pick a product)",
+    "'image' (optional): path to a product photo, e.g. 'images/products/all-clad-d3.jpg'. Later filled by the Creators API."
+  ],
+  "amazon": {
+    "domain": "www.amazon.com",
+    "tag": ""
+  },
+  "products": {
+    "skillet12":        { "name": "All-Clad D3 stainless steel frying pan", "asin": "B00FUF5K8W" },
+    "tongs":            { "name": "12\" locking kitchen tongs", "search": "12 inch stainless steel locking kitchen tongs" },
+    "splatterScreen":   { "name": "Stainless steel splatter screen", "search": "stainless steel splatter screen" },
+    "saucier3":         { "name": "3 qt stainless steel saucier", "search": "3 quart stainless steel saucier" },
+    "saucepan2":        { "name": "2 qt tri-ply saucepan", "search": "2 quart tri-ply stainless steel saucepan" },
+    "frenchWhisk":      { "name": "Stainless steel French whisk", "search": "stainless steel french whisk" },
+    "stockpot8":        { "name": "8 qt tri-ply stockpot", "search": "8 quart tri-ply stainless steel stockpot" },
+    "ladle":            { "name": "Stainless steel soup ladle", "search": "stainless steel soup ladle" },
+    "sieve":            { "name": "Fine-mesh strainer", "search": "stainless steel fine mesh strainer" },
+    "wok14":            { "name": "14\" flat-bottom stainless wok", "search": "14 inch flat bottom stainless steel wok" },
+    "wokSpatula":       { "name": "Stainless steel wok spatula", "search": "stainless steel wok spatula" },
+    "spider":           { "name": "Spider strainer", "search": "stainless steel spider strainer" },
+    "sheetPan":         { "name": "Stainless steel half-sheet pan", "search": "stainless steel half sheet pan" },
+    "mixingBowls":      { "name": "Nesting mixing bowls", "search": "stainless steel nesting mixing bowls set" },
+    "benchScraper":     { "name": "Bench scraper", "search": "stainless steel bench scraper" },
+    "skillet10":        { "name": "10\" tri-ply frying pan", "search": "10 inch tri-ply stainless steel frying pan" },
+    "sautePan3":        { "name": "3 qt sauté pan with lid", "search": "3 quart stainless steel saute pan with lid" },
+    "starterSet":       { "name": "5-piece tri-ply cookware set", "search": "tri-ply stainless steel cookware set 5 piece" },
+    "fishSpatula":      { "name": "Fish spatula", "search": "stainless steel fish spatula" },
+    "thermometer":      { "name": "Probe meat thermometer", "search": "stainless steel probe meat thermometer" },
+    "flatSpoon":        { "name": "Flat-edge cooking spoon", "search": "stainless steel flat edge cooking spoon" },
+    "containers":       { "name": "Stainless steel storage containers", "search": "stainless steel food storage containers with lids" },
+    "colander":         { "name": "Stainless steel colander", "search": "stainless steel colander" },
+    "wokLadle":         { "name": "Wok ladle", "search": "stainless steel wok ladle" },
+    "measuring":        { "name": "Measuring cups & spoons", "search": "stainless steel measuring cups and spoons set" },
+    "balloonWhisk":     { "name": "Balloon whisk", "search": "stainless steel balloon whisk" },
+    "utensilSet":       { "name": "Stainless steel utensil set", "search": "stainless steel kitchen utensil set" },
+    "boxGrater":        { "name": "Box grater", "search": "stainless steel box grater" },
+
+    "allCladD3":        { "name": "All-Clad D3 stainless steel", "asin": "B00FUF5K8W" },
+    "tramontinaFryPan": { "name": "Tramontina Tri-Ply Clad fry pan", "search": "Tramontina Tri-Ply Clad stainless steel fry pan 12 inch" },
+    "cuisinartFryPan":  { "name": "Cuisinart MultiClad Pro skillet", "search": "Cuisinart MultiClad Pro stainless steel skillet 12 inch" },
+    "madeInFryPan":     { "name": "Made In stainless clad frying pan", "search": "Made In stainless clad frying pan 12 inch" },
+    "demeyereFryPan":   { "name": "Demeyere Industry 5 frying pan", "search": "Demeyere Industry 5 stainless steel frying pan" },
+    "allCladD3Set":     { "name": "All-Clad D3 cookware set", "search": "All-Clad D3 stainless steel cookware set 10 piece" },
+    "tramontinaSet":    { "name": "Tramontina Tri-Ply Clad set", "search": "Tramontina Tri-Ply Clad stainless steel cookware set" },
+    "cuisinartSet":     { "name": "Cuisinart MultiClad Pro set", "search": "Cuisinart MultiClad Pro stainless steel cookware set 12 piece" },
+    "madeInSet":        { "name": "Made In stainless clad set", "search": "Made In stainless clad cookware set" },
+    "demeyereSet":      { "name": "Demeyere Industry 5 set", "search": "Demeyere Industry 5 stainless steel cookware set" },
+    "barKeepers":       { "name": "Bar Keepers Friend cleanser", "search": "Bar Keepers Friend cleanser powder" },
+    "nonScratchSponge": { "name": "Non-scratch scrub sponge", "search": "non-scratch scrub sponge" }
+  }
+}
