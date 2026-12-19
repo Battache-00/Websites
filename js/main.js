@@ -111,20 +111,16 @@
   // Each item: [product name, why we like it, product key in PRODUCTS]
   const picks = {
     cook: {
-      sear:    { title: 'A 12" tri-ply frying pan', items: [['12" tri-ply skillet', 'big enough to sear without crowding', 'skillet12'], ['Stainless tongs', 'grip without scratching', 'tongs'], ['Splatter screen', 'keeps your stovetop clean', 'splatterScreen']] },
-      sauce:   { title: 'A 3-quart saucier', items: [['3 qt saucier', 'rounded walls, no corners for sauce to burn', 'saucier3'], ['2 qt saucepan', 'for grains and small batches', 'saucepan2'], ['French whisk', 'reaches every curve', 'frenchWhisk']] },
-      batch:   { title: 'An 8-quart stockpot', items: [['8 qt clad stockpot', 'thick base prevents scorching', 'stockpot8'], ['Large ladle', 'portion soups cleanly', 'ladle'], ['Fine-mesh strainer', 'for clear stocks', 'sieve']] },
-      stirfry: { title: 'A 14" stainless wok', items: [['14" flat-bottom wok', 'works on gas, electric and induction', 'wok14'], ['Wok spatula', 'curved edge follows the pan', 'wokSpatula'], ['Spider strainer', 'lift and drain in one move', 'spider']] },
-      bake:    { title: 'A heavy-gauge steel sheet pan', items: [['Half-sheet pan', "won't warp at high heat", 'sheetPan'], ['Nesting mixing bowls', 'from whipping cream to bread dough', 'mixingBowls'], ['Bench scraper', 'portions dough and cleans up', 'benchScraper']] },
-      all:     { title: 'A 5-piece tri-ply starter set', items: [['5-piece tri-ply set', 'frying pan, sauté pan, saucepan & stockpot', 'starterSet'], ['10" frying pan', 'your everyday workhorse', 'skillet10'], ['3 qt sauté pan with lid', 'braise, fry, simmer', 'sautePan3']] },
+      sear:  { title: 'A 12" tri-ply frying pan', items: [['12" tri-ply frying pan', 'big enough to sear without crowding', 'skillet12'], ['10" frying pan', 'for eggs and smaller portions', 'skillet10'], ['3 qt sauté pan with lid', 'for shallow frying and braising', 'sautePan3']] },
+      sauce: { title: 'A 3-quart saucier', items: [['3 qt saucier', 'rounded walls, no corners for sauce to burn', 'saucier3'], ['2 qt saucepan', 'for grains and small batches', 'saucepan2'], ['3 qt sauté pan with lid', 'reduce and finish sauces with room to spare', 'sautePan3']] },
+      batch: { title: 'An 8-quart stockpot', items: [['8 qt clad stockpot', 'thick base prevents scorching', 'stockpot8'], ['2 qt saucepan', 'for sides and reheating', 'saucepan2'], ['3 qt sauté pan with lid', 'for braises and one-pan dinners', 'sautePan3']] },
+      all:   { title: 'A tri-ply starter set', items: [['5-piece tri-ply set', 'frying pan, sauté pan, saucepan & stockpot', 'starterSet'], ['12" tri-ply frying pan', 'your everyday workhorse', 'skillet12'], ['8 qt clad stockpot', 'pasta, soups and stocks', 'stockpot8']] },
     },
     tools: {
-      sear:    { title: 'A pro turner & tongs set', items: [['Fish spatula', 'thin, flexible, slides under anything', 'fishSpatula'], ['12" locking tongs', 'flip steaks with confidence', 'tongs'], ['Probe thermometer', 'perfect doneness every time', 'thermometer']] },
-      sauce:   { title: 'A sauce-maker\'s toolkit', items: [['French whisk', 'narrow and nimble', 'frenchWhisk'], ['Flat-edge spoon', 'scrapes the fond', 'flatSpoon'], ['Fine-mesh sieve', 'for silky finishes', 'sieve']] },
-      batch:   { title: 'A batch-cooking kit', items: [['Large ladle', 'one-scoop portions', 'ladle'], ['Steel storage containers', 'fridge to freezer', 'containers'], ['Colander', 'drain big batches fast', 'colander']] },
-      stirfry: { title: 'A wok tool trio', items: [['Wok spatula', 'curved for constant tossing', 'wokSpatula'], ['Wok ladle', 'add sauces on the fly', 'wokLadle'], ['Spider strainer', 'perfect for blanching', 'spider']] },
-      bake:    { title: 'A baker\'s bundle', items: [['Nesting mixing bowls', 'set of 5, lightweight', 'mixingBowls'], ['Measuring cups & spoons', 'engraved, never fade', 'measuring'], ['Balloon whisk', 'for meringues and creams', 'balloonWhisk']] },
-      all:     { title: 'An everyday utensil set', items: [['Spatula, ladle & spoon set', 'one-piece, no seams to trap food', 'utensilSet'], ['Mixing bowls', 'nested to save space', 'mixingBowls'], ['Box grater', 'cheese to zest', 'boxGrater']] },
+      sear:  { title: 'A turner & tongs duo', items: [['Fish spatula', 'thin, flexible, slides under anything', 'fishSpatula'], ['12" locking tongs', 'flip steaks with confidence', 'tongs'], ['Flat-edge spoon', 'scrapes up the fond for sauces', 'flatSpoon']] },
+      sauce: { title: "A sauce-maker's toolkit", items: [['French whisk', 'narrow and nimble', 'frenchWhisk'], ['Flat-edge spoon', 'scrapes the fond', 'flatSpoon'], ['Fine-mesh sieve', 'for silky finishes', 'sieve']] },
+      batch: { title: 'A batch-cooking kit', items: [['Large ladle', 'one-scoop portions', 'ladle'], ['Spider strainer', 'lift pasta and vegetables in one move', 'spider'], ['12" locking tongs', 'serve and toss', 'tongs']] },
+      all:   { title: 'An everyday utensil set', items: [['Spatula, ladle & spoon set', 'one-piece, no seams to trap food', 'utensilSet'], ['12" locking tongs', 'the tool you will use most', 'tongs'], ['French whisk', 'eggs, dressings and sauces', 'frenchWhisk']] },
     },
   };
 
