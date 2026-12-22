@@ -74,6 +74,25 @@
     <tr><td>The drops pull into shiny beads that glide around the pan like mercury</td><td><strong>Ready</strong></td><td>Go to step 3</td></tr>
   </tbody>
 </table></div>
+  <div class="demo">
+    <div class="demo__pan" aria-hidden="true">
+      <div class="demo__body">
+        <div class="demo__heat" id="panHeat"></div>
+        <div class="demo__drops" id="panDrops"></div>
+      </div>
+      <div class="demo__handle"></div>
+    </div>
+
+    <div class="demo__controls">
+      <div class="demo__slider">
+        <label for="heat">Pan heat</label>
+        <input type="range" id="heat" min="0" max="100" value="66" aria-describedby="demoStatus">
+      </div>
+      <button type="button" class="btn" id="flick">Flick water</button>
+    </div>
+    <p class="demo__status" id="demoStatus" aria-live="polite">Ready. The water beads up and rolls around. Add your oil now.</p>
+  </div>
+
 <h3>Why it works: the Leidenfrost effect</h3>
 <p>Above roughly 190 to 200&nbsp;°C (375 to 390&nbsp;°F), the underside of a water drop vaporises the instant it touches the metal. The drop then floats on a thin cushion of its own steam instead of boiling away, which is why it skates around. That temperature is also where food starts searing on contact instead of bonding to the steel.</p>
 
@@ -143,5 +162,6 @@
     </div>
   </footer>
   <script src="../js/main.js"></script>
+  <script src="../js/home.js"></script>
 </body>
 </html>
