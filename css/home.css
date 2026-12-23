@@ -71,8 +71,8 @@ a { color: inherit; }
 .hero__text p { color: var(--ink-soft); margin: 0; font-size: 1rem; }
 
 /* ---------- Photos ---------- */
-/* Hero photos (home, guide library): bleed to the right edge and fade into the
-   grey hero on the left (sfumato). */
+/* Hero photos (home, guide library): fade into the grey hero on the left
+   (sfumato). They bleed to the right edge up to 1200px wide. */
 .hero__media,
 .article-hero__media {
   position: absolute; top: 0; right: 0; bottom: 0; z-index: 0; margin: 0;
@@ -97,6 +97,23 @@ a { color: inherit; }
       transparent 78%),
     linear-gradient(180deg,
       var(--hero) 0%, transparent 14%, transparent 86%, var(--hero) 100%);
+}
+/* Wide screens: line the photo up with the content column instead of the window
+   edge, and fade its right side too. The 5rem overhang is the faded part. */
+@media (min-width: 1201px) {
+  .hero__media,
+  .article-hero__media { right: calc((100% - 1040px) / 2 - 5rem); }
+  .hero__media { width: 640px; }
+  .hero__text { max-width: 30rem; }
+  .hero__media::before,
+  .article-hero__media::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(270deg,
+      var(--hero) 0%,
+      color-mix(in srgb, var(--hero) 80%, transparent) 6%,
+      color-mix(in srgb, var(--hero) 30%, transparent) 16%,
+      transparent 28%);
+  }
 }
 
 .article-hero--photo {
