@@ -14,7 +14,7 @@
 .bg .prose .aff-disclosure { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--muted); margin: 18px 0; }
 
 /* Top picks */
-.top-picks { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; margin: 1.2rem 0 2rem; }
+.top-picks { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; margin: 1.2rem 0 2rem; }
 .bg .prose .tp-head { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; margin: 0 0 1rem; }
 .tp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
 .tp-item { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem; }
