@@ -361,6 +361,35 @@ h1 em, h2 em { font-style: normal; }
 }
 .prose .amazon-btn:hover { background: #2c3138; color: #fff; }
 
+/* Full buying guides: top picks, detailed product blocks */
+.top-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.top-pick { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); padding: 1.1rem; }
+.top-pick .pick__media { width: 100%; margin-bottom: 0.9rem; }
+.top-pick .pick__media img { border: 0; padding: 0; }
+.prose .top-pick h3 { font-size: 1rem; line-height: 1.35; margin: 0.35rem 0 0.4rem; }
+.top-pick h3 a { color: inherit; }
+.top-pick p { font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); margin-bottom: 1rem; }
+.top-pick .amazon-btn { margin-top: auto; text-align: center; }
+
+.pick--full { padding: 2rem 0; scroll-margin-top: 1rem; }
+.pick--full .pick__media { grid-row: 1 / span 9; }
+.specs { margin: 0.4rem 0 1rem; font-size: 0.92rem; line-height: 1.5; }
+.specs div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding: 0.35rem 0; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; text-align: right; }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; margin-top: 0.5rem; }
+.pros-cons h4 { font-family: var(--sans); font-size: 0.85rem; margin: 0; }
+.pick--full .amazon-btn { margin-top: 0.6rem; }
+
+/* Unfinished templates: <body class="is-draft"> */
+.is-draft .todo { background: #fbe9b7; color: #5c4508; padding: 0 0.2em; }
+.draft-note { font-family: var(--sans); font-size: 0.88rem; background: #fbe9b7; color: #5c4508; padding: 0.75rem 1rem; }
+.is-draft .pick__media:empty { display: block; aspect-ratio: 1; background: #fff; border: 1px dashed #a3a9b0; }
+@media (min-width: 561px) {
+  .is-draft .pick--full:has(.pick__media:empty) { grid-template-columns: auto 1fr; }
+  .is-draft .pick--full:has(.pick__media:empty) > :not(.pick__media) { grid-column: 2; }
+}
+
 /* Related guides & guide library */
 .related { background: var(--hero); padding: 3.5rem 0 4rem; }
 .related h2, .guides-group h2 { font-size: 1.45rem; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 1.25rem; }
@@ -383,6 +412,8 @@ h1 em, h2 em { font-style: normal; }
 }
 @media (max-width: 560px) {
   .guide-grid { grid-template-columns: 1fr; }
+  .top-picks, .pros-cons { grid-template-columns: 1fr; }
+  .top-pick .pick__media { width: 140px; }
   .pick { grid-template-columns: 1fr; }
   .pick > * { grid-column: 1 !important; }
   .pick__media { grid-row: auto; width: 110px; margin-bottom: 0.75rem; }
