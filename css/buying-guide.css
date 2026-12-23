@@ -1,0 +1,64 @@
+/* Buying guide layout: product cards, comparison table, FAQ, side contents. Loaded after home.css. */
+.bg-hero .last-updated { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+.bg { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(28px, 4.4vw, 72px); max-width: 1240px; margin: 0 auto; padding: clamp(36px, 5vw, 68px) clamp(16px, 3.4vw, 52px) clamp(56px, 7vw, 104px); }
+.bg-hero .container { width: 100%; max-width: 1240px; padding: 0 clamp(16px, 3.4vw, 52px); }
+.bg .prose { width: 100%; margin: 0; min-width: 0; font-size: 18px; line-height: 1.72; }
+.bg .prose p { margin: 0 0 20px; }
+.bg .prose > p:first-of-type { font-size: clamp(20px, 2vw, 23px); line-height: 1.55; }
+.bg .prose h2 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.14; margin: 60px 0 18px; padding: 0; border: 0; scroll-margin-top: 24px; }
+.bg .prose h3 { font-size: clamp(20px, 2vw, 23px); line-height: 1.25; margin: 34px 0 10px; }
+.bg .prose hr { border: 0; border-top: 1px solid var(--line); margin: 44px 0; }
+
+.bg .callout { border-left: 3px solid var(--brass); padding: 4px 0 4px 22px; margin: 30px 0; }
+.bg .callout p { font-size: 20px; line-height: 1.55; margin: 0; }
+.bg .prose .aff-disclosure { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--muted); margin: 18px 0; }
+
+.product-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem 1.5rem; margin: 1.4rem 0; scroll-margin-top: 24px; }
+.product-card .pc-img:empty { display: none; }
+.product-card .pc-img img { display: block; max-width: 100%; height: 200px; object-fit: contain; margin: 0 auto 1rem; padding: 0.5rem; }
+.bg .prose .product-name { font-size: 23px; line-height: 1.25; margin: 0 0 0.3rem; }
+.badge { display: inline-block; vertical-align: middle; margin-left: 0.5rem; padding: 0.18rem 0.55rem; border-radius: 4px; background: var(--brass); color: var(--ink); font-family: var(--sans); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.product-meta { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 0.7rem; }
+.bg .product-card p { font-size: 17px; margin-bottom: 0.9rem; }
+.pc-offer { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0.6rem; }
+.pc-offer strong { font-weight: 700; }
+.bg .product-card .amazon-btn { display: inline-block; }
+
+.bg .table-wrap { border: 1px solid var(--line); border-radius: 8px; margin: 22px 0; }
+.bg .prose table { font-size: 15.5px; background: #fff; }
+.bg .prose th { background: var(--ink); color: #fff; border: 0; padding: 12px 14px; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.bg .prose td { padding: 12px 14px; }
+.bg .prose tr:last-child td { border-bottom: 0; }
+
+.bg .cta-box { background: var(--dark); color: #fff; border-radius: 8px; padding: clamp(28px, 4vw, 48px); text-align: center; margin: 60px 0; }
+.bg .prose .cta-box h3 { font-size: clamp(24px, 2.8vw, 32px); margin: 0 0 10px; }
+.bg .cta-box p { color: var(--dark-text); font-size: 17px; margin: 0 0 22px; }
+.bg .prose .cta-btn { display: inline-block; background: var(--brass); color: var(--ink); padding: 14px 28px; border-radius: 5px; font-family: var(--sans); font-weight: 600; font-size: 16px; text-decoration: none; }
+
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-family: var(--sans); font-weight: 600; font-size: 19px; line-height: 1.35; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 24px; line-height: 1; font-weight: 400; color: var(--muted); }
+.faq-item[open] summary::after { content: "\2212"; }
+.bg .faq-item p { padding: 0 0 18px; margin: 0; font-size: 17px; color: var(--ink-soft); }
+
+.bg .prose .related-card { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--line); padding: 16px 0; color: var(--ink); text-decoration: none; transition: padding 0.25s; }
+.bg .prose .related-card:hover { padding-left: 12px; }
+.related-card strong { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.35; }
+.related-card span { font-family: var(--sans); font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+.side { position: sticky; top: 26px; align-self: start; }
+.toc { background: var(--hero); border-radius: 8px; padding: 20px 22px; font-family: var(--sans); }
+.toc p { font-weight: 600; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { border-top: 1px solid #c9ced4; }
+.toc a { display: block; padding: 9px 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
+
+@media (max-width: 980px) {
+  .bg { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .bg .prose { font-size: 17px; }
+}
