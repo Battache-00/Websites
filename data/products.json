@@ -78,12 +78,16 @@
       "asin": "B00FUF5K8W"
     },
     "tramontinaFryPan": {
-      "name": "Tramontina Tri-Ply Clad fry pan",
-      "search": "Tramontina Tri-Ply Clad stainless steel fry pan 12 inch"
+      "name": "Tramontina Signature Tri-Ply Clad 12-inch frying pan",
+      "asin": "B00JAP44MQ"
     },
     "cuisinartFryPan": {
-      "name": "Cuisinart MultiClad Pro skillet",
-      "search": "Cuisinart MultiClad Pro stainless steel skillet 12 inch"
+      "name": "Cuisinart Chef's Classic 12-inch skillet with glass lid",
+      "asin": "B0078P9D8U"
+    },
+    "vocvoiFryPan": {
+      "name": "VocVoi 12-inch stainless steel frying pan with lid",
+      "asin": "B0FVW82JFG"
     },
     "madeInFryPan": {
       "name": "Made In stainless clad frying pan",
