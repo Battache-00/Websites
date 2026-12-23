@@ -10,11 +10,11 @@
   ],
   "amazon": {
     "domain": "www.amazon.com",
-    "tag": ""
+    "tag": "mysteelkitche-20"
   },
   "products": {
     "skillet12": {
-      "name": "All-Clad D3 stainless steel frying pan",
+      "name": "All-Clad D3 12-inch fry pan with lid",
       "asin": "B00FUF5K8W"
     },
     "tongs": {
@@ -74,7 +74,7 @@
       "search": "stainless steel kitchen utensil set"
     },
     "allCladD3": {
-      "name": "All-Clad D3 stainless steel",
+      "name": "All-Clad D3 12-inch fry pan with lid",
       "asin": "B00FUF5K8W"
     },
     "tramontinaFryPan": {
