@@ -80,7 +80,7 @@
   // Fills every <a data-amazon="productKey"> and every <div data-product-image="productKey">.
   const wireAmazonLinks = root => {
     root.querySelectorAll('a[data-amazon]').forEach(a => {
-      a.href = productUrl(a.dataset.amazon);
+      a.href = productUrl(a.dataset.amazon) + (a.dataset.amazonHash ? '#' + a.dataset.amazonHash : ''); // optional section of the page
       a.target = '_blank';
       a.rel = 'sponsored nofollow noopener'; // required for paid/affiliate links
     });
