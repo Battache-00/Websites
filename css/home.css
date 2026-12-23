@@ -285,6 +285,7 @@ h1 em, h2 em { font-style: normal; }
   width: min(100% - 3rem, 1040px); margin-inline: auto;
 }
 .article-hero .container > * { max-width: 720px; }
+.article-hero--photo .container > .article-hero__text { max-width: min(36rem, 62%); }
 .breadcrumb { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
 .breadcrumb a { color: var(--ink-soft); text-underline-offset: 3px; }
 .breadcrumb span { margin: 0 0.45rem; color: #a3a9b0; }
@@ -453,6 +454,7 @@ h1 em, h2 em { font-style: normal; }
   .article-hero--photo .eyebrow { grid-area: eyebrow; }
   .article-hero--photo h1 { grid-area: title; position: relative; z-index: 1; margin: 0; }
   .article-hero--photo .lead { grid-area: lead; margin-top: 1.75rem; }
+  .article-hero--photo .article-meta { grid-column: 1 / -1; }
   .article-hero__media {
     grid-area: media; position: relative; inset: auto; align-self: stretch;
     width: auto; max-width: none; min-height: clamp(16rem, 55vw, 26rem);
