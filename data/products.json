@@ -116,6 +116,78 @@
     "barKeepers": {
       "name": "Bar Keepers Friend cleanser",
       "search": "Bar Keepers Friend cleanser powder"
+    },
+    "saucepanOverall": {
+      "name": "Best overall (saucepans): product to choose",
+      "search": "3 quart tri-ply stainless steel saucepan with lid"
+    },
+    "saucepanValue": {
+      "name": "Best value (saucepans): product to choose",
+      "search": "tri-ply clad stainless steel saucepan 3 quart value"
+    },
+    "saucepanSmall": {
+      "name": "Best small saucepan (saucepans): product to choose",
+      "search": "1.5 quart stainless steel saucepan with lid"
+    },
+    "saucepanSauce": {
+      "name": "Best for sauces (saucepans): product to choose",
+      "search": "3 quart stainless steel saucier with lid"
+    },
+    "saucepanLarge": {
+      "name": "Best large saucepan (saucepans): product to choose",
+      "search": "4 quart stainless steel saucepan with lid helper handle"
+    },
+    "saucepanHeirloom": {
+      "name": "Heirloom pick (saucepans): product to choose",
+      "search": "5-ply stainless steel saucepan with lid premium"
+    },
+    "stockpotOverall": {
+      "name": "Best overall (stockpots): product to choose",
+      "search": "8 quart tri-ply stainless steel stockpot with lid"
+    },
+    "stockpotValue": {
+      "name": "Best value (stockpots): product to choose",
+      "search": "8 quart stainless steel stockpot with lid impact bonded base"
+    },
+    "stockpotLarge": {
+      "name": "Best for stock (stockpots): product to choose",
+      "search": "12 quart stainless steel stockpot with lid"
+    },
+    "stockpotSmall": {
+      "name": "Best small stockpot (stockpots): product to choose",
+      "search": "6 quart stainless steel stockpot with lid"
+    },
+    "stockpotInsert": {
+      "name": "Best with inserts (stockpots): product to choose",
+      "search": "stainless steel stockpot with pasta insert and steamer basket"
+    },
+    "stockpotHeirloom": {
+      "name": "Heirloom pick (stockpots): product to choose",
+      "search": "5-ply stainless steel stockpot 8 quart premium"
+    },
+    "utensilsOverall": {
+      "name": "Best overall (utensil sets): product to choose",
+      "search": "18/10 stainless steel kitchen utensil set"
+    },
+    "utensilsValue": {
+      "name": "Best value (utensil sets): product to choose",
+      "search": "stainless steel cooking utensil set with holder"
+    },
+    "utensilsSmall": {
+      "name": "Best small set (utensil sets): product to choose",
+      "search": "stainless steel utensil set 5 piece turner ladle spoon"
+    },
+    "utensilsTurner": {
+      "name": "Best turner (utensil sets): product to choose",
+      "search": "stainless steel fish spatula slotted turner"
+    },
+    "utensilsTongs": {
+      "name": "Best tongs (utensil sets): product to choose",
+      "search": "12 inch stainless steel locking kitchen tongs"
+    },
+    "utensilsHeirloom": {
+      "name": "Heirloom pick (utensil sets): product to choose",
+      "search": "premium one piece 18/10 stainless steel kitchen tools set"
     }
   }
 }
